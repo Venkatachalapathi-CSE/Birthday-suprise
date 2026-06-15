@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* ===== CELEBRATION POPUP ===== */
+  #celebrationOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInOverlay 0.5s ease;
+  }
+
+  @keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .popup-box {
+    background: linear-gradient(135deg, #1a0a2e, #2d0f3f);
+    border: 2px solid rgba(255, 107, 138, 0.6);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    max-width: 340px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 60px rgba(255, 107, 138, 0.4);
+    animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+
+  .popup-box h2 {
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+    color: #ff85a1;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 12px rgba(255,107,138,0.8);
+  }
+
+  .popup-box p {
+    font-size: clamp(0.95rem, 3vw, 1.05rem);
+    color: #f0d9e0;
+    line-height: 1.7;
+    margin-bottom: 1.4rem;
+  }
+
+  .popup-close {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, #ff6b8a, #ff4d6d);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255,107,138,0.5);
+    transition: transform 0.2s;
+  }
+  .popup-close:hover { transform: scale(1.05); }
+
+  .popup-emoji-row {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    animation: bounceEmoji 0.8s ease infinite alternate;
+  }
+  @keyframes bounceEmoji {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-8px); }
+  }
+
+  /* ===== CONFETTI CANVAS ===== */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* ===== FLOATING HEARTS (background) ===== */
+  .heart-bg {
+    position: fixed;
+    bottom: -40px;
+    font-size: 1.6rem;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.7;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Confetti canvas -->
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Celebration popup -->
+<div id="celebrationOverlay">
+  <div class="popup-box">
+    <div class="popup-emoji-row">🎉🎂🎁</div>
+    <h2>Happy Birthday Bhavana! 🥳</h2>
+    <p>You found it! 💝<br>This surprise was made with all my love, just for you.<br><br>Open the letter below from your Naana ❤️</p>
+    <button class="popup-close" onclick="closePopup()">Open My Gift 💌</button>
+  </div>
+</div>
+
+<!-- Main gift content -->
+<div class="gift-page">
+
+  <h1>🎉 Congratulations Bhavana 🎉</h1>
+  <h2>You unlocked your gift ❤️</h2>
+
+  <div class="gift-card">
+    <h3>💝 A Letter From Naana 💝</h3>
+
+    <p>
+Dear Bhavana,
+
+Happy Birthday ❤️
+
+As I sit down to write this, my heart is overflowing with emotions that words can barely capture. Today is your special day, and I wanted to take a moment to tell you everything I've always felt but maybe never said enough.
+
+From the very first day I remember, you have been my constant — my anchor in every storm, my light in every dark moment, and my reason to smile on even the hardest days. Growing up with you was the greatest gift life ever gave me.
+
+Do you remember those childhood days? When we used to play for hours, create imaginary worlds, and laugh until we couldn't breathe? Those memories are etched in my heart like golden threads that nothing can ever unravel. Every fort we built, every secret we shared, every silly fight that ended in laughter — they all shaped who I am today.
+
+You taught me what unconditional love looks like. When the world was confusing and overwhelming, you were there — not just as a sister, but as a guardian angel walking beside me. Your patience, your wisdom beyond your years, your ability to see the good in everything — these are the qualities that make you extraordinary.
+
+I remember the times when I was struggling, and without saying a word, you knew exactly what I needed. Sometimes it was a hug, sometimes it was a gentle push to keep going, and sometimes it was just your presence — silent, strong, and reassuring. You have this magical ability to make everything feel like it's going to be okay.
+
+Thank you for celebrating my victories as if they were your own. Thank you for wiping my tears when I thought the world was falling apart. Thank you for believing in me even when I didn't believe in myself. Thank you for every sacrifice you've made, many of which I probably don't even know about.
+
+As you step into another beautiful year of your life, I wish for you everything your heart desires and more. I wish you days filled with laughter, nights filled with peace, and a life overflowing with love. I wish you the courage to chase your wildest dreams and the wisdom to enjoy the journey.
+
+May every sunrise bring you new hope, may every sunset bring you gratitude, and may every moment in between remind you of how incredibly loved and cherished you are. You deserve the world, and I promise to spend my life making sure you know that.
+
+You are not just my sister — you are my first friend, my forever confidant, my biggest supporter, and one of the most beautiful souls I have ever known. The world is a better place because you are in it, and my life is infinitely richer because of your love.
+
+No gift, no words, no gesture will ever be enough to express what you mean to me. But I hope this small surprise brings even a fraction of the joy you bring to my life every single day.
+
+
+I love you endlessly.
+
+— Naana ❤️
+    </p>
+  </div>
+
+</div>
+
+<script>
+/* ===== CONFETTI ===== */
+const canvas = document.getElementById('confettiCanvas');
+const ctx = canvas.getContext('2d');
+let confetti = [];
+let animating = true;
+
+function resize() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const COLORS = ['#ff6b8a','#ffb3c6','#ff85a1','#ffe0ec','#ff4d6d','#ffd6e7','#fff','#ffcc00'];
+
+function spawnConfetti(n) {
+  for (let i = 0; i < n; i++) {
+    confetti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 10 + 5,
+      h: Math.random() * 6 + 3,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      angle: Math.random() * 360,
+      speed: Math.random() * 3 + 2,
+      spin:  (Math.random() - 0.5) * 6,
+      drift: (Math.random() - 0.5) * 1.5,
+      opacity: Math.random() * 0.5 + 0.6
+    });
+  }
+}
+
+function drawConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confetti.forEach(c => {
+    ctx.save();
+    ctx.globalAlpha = c.opacity;
+    ctx.translate(c.x, c.y);
+    ctx.rotate(c.angle * Math.PI / 180);
+    ctx.fillStyle = c.color;
+    ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+    ctx.restore();
+    c.y     += c.speed;
+    c.x     += c.drift;
+    c.angle += c.spin;
+    if (c.y > canvas.height + 20) {
+      c.y = -20;
+      c.x = Math.random() * canvas.width;
+    }
+  });
+  if (animating) requestAnimationFrame(drawConfetti);
+}
+
+spawnConfetti(160);
+drawConfetti();
+
+/* ===== FLOATING HEARTS ===== */
+const heartsArr = ['❤️','💕','💖','💗','💝','🌸'];
+function spawnHeart() {
+  const el = document.createElement('div');
+  el.className = 'heart-bg';
+  el.textContent = heartsArr[Math.floor(Math.random() * heartsArr.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (Math.random() * 1.2 + 0.8) + 'rem';
+  const dur = Math.random() * 4 + 4;
+  el.style.animationDuration = dur + 's';
+  el.style.animationDelay = Math.random() * 2 + 's';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), (dur + 2) * 1000);
+}
+setInterval(spawnHeart, 600);
+
+/* ===== CLOSE POPUP ===== */
+function closePopup() {
+  const overlay = document.getElementById('celebrationOverlay');
+  overlay.style.transition = 'opacity 0.4s';
+  overlay.style.opacity = '0';
+  setTimeout(() => overlay.remove(), 400);
+
+  // Stop confetti after 5s
+  setTimeout(() => { animating = false; ctx.clearRect(0,0,canvas.width,canvas.height); }, 5000);
+}
+</script>
+
+</body>
+</html>

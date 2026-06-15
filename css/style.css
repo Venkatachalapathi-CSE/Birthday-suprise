@@ -1,0 +1,510 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background: #0d0d1a;
+  color: #fff;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1 {
+  font-size: clamp(1.5rem, 5vw, 2.8rem);
+  line-height: 1.3;
+  margin-bottom: 0.6em;
+  color: #fff;
+}
+
+h2 {
+  font-size: clamp(1.1rem, 4vw, 2rem);
+  line-height: 1.4;
+  margin-bottom: 0.5em;
+  color: #ffb3c6;
+}
+
+h3 {
+  font-size: clamp(1rem, 3.5vw, 1.4rem);
+  line-height: 1.4;
+  margin-bottom: 0.5em;
+  color: #ff85a1;
+}
+
+p {
+  font-size: clamp(0.95rem, 3vw, 1.1rem);
+  line-height: 1.8;
+  color: #f0d9e0;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  display: inline-block;
+  margin: 1.5rem auto 0;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, #ff6b8a, #ff4d6d);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: clamp(0.9rem, 3vw, 1.1rem);
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 20px rgba(255, 107, 138, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover, .btn:active {
+  transform: scale(1.05);
+  box-shadow: 0 6px 28px rgba(255, 107, 138, 0.7);
+}
+
+/* ===========================
+   LOGIN PAGE
+   =========================== */
+.login-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+  background: radial-gradient(ellipse at center, #1a0a2e 0%, #0d0d1a 100%);
+}
+
+#bg3d {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.login-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 107, 138, 0.3);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.login-container h1 {
+  font-size: clamp(1.2rem, 4.5vw, 1.8rem);
+  color: #ffb3c6;
+  text-align: center;
+}
+
+.login-container p {
+  font-size: clamp(0.9rem, 3vw, 1rem);
+  color: #f0d9e0;
+  text-align: center;
+  margin: 0;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 0.85rem 1.2rem;
+  border: 1px solid rgba(255, 107, 138, 0.4);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  text-align: center;
+}
+.login-container input::placeholder {
+  color: rgba(255,255,255,0.4);
+}
+.login-container input:focus {
+  border-color: #ff6b8a;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, #ff6b8a, #ff4d6d);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255,107,138,0.5);
+  transition: transform 0.2s;
+}
+.login-container button:hover {
+  transform: scale(1.03);
+}
+
+#errorMsg {
+  color: #ff6b8a;
+  font-size: 0.9rem;
+  min-height: 1.2em;
+  text-align: center;
+}
+
+/* ===========================
+   HOME PAGE
+   =========================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.2rem 2rem;
+  background: radial-gradient(ellipse at top, #2a0a1e 0%, #0d0d1a 70%);
+  text-align: center;
+}
+
+.hero h2 {
+  margin-bottom: 0.4rem;
+}
+
+.glow {
+  color: #ff85a1;
+  text-shadow:
+    0 0 10px rgba(255, 107, 138, 0.8),
+    0 0 30px rgba(255, 107, 138, 0.4);
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 10px rgba(255,107,138,0.8), 0 0 30px rgba(255,107,138,0.4); }
+  50% { text-shadow: 0 0 20px rgba(255,107,138,1), 0 0 50px rgba(255,107,138,0.7); }
+}
+
+.intro-text {
+  max-width: 480px;
+  margin: 1.2rem auto;
+  color: #f0d9e0;
+  font-size: clamp(0.95rem, 3vw, 1.1rem);
+  line-height: 2;
+  text-align: center;
+  white-space: pre-line;
+}
+
+/* Gallery Section */
+.gallery-section {
+  padding: 3rem 1.2rem;
+  background: linear-gradient(180deg, #0d0d1a 0%, #140820 100%);
+  text-align: center;
+}
+
+.gallery-section h2 {
+  margin-bottom: 1.5rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+  justify-items: center;
+}
+
+.card {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 107, 138, 0.3);
+  box-shadow: 0 4px 20px rgba(255, 107, 138, 0.15);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.gallery video {
+  width: 100%;
+  border-radius: 16px;
+  margin-top: 1rem;
+  border: 2px solid rgba(255,107,138,0.3);
+  display: block;
+}
+
+/* Message Section */
+.message-section {
+  padding: 3rem 1.2rem 4rem;
+  background: radial-gradient(ellipse at bottom, #2a0a1e 0%, #0d0d1a 70%);
+  text-align: center;
+}
+
+.message-section p {
+  max-width: 520px;
+  margin: 1rem auto 0;
+  line-height: 2;
+  color: #f0d9e0;
+  white-space: pre-line;
+}
+
+/* ===========================
+   QUOTE PAGE
+   =========================== */
+body:has(.quote-page), .quote-page-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.quote-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+/* Fallback for quote.html which doesn't use .quote-page wrapper */
+body > h1:first-of-type,
+body > h2,
+body > p,
+body > a.btn {
+  text-align: center;
+}
+
+/* Quote-specific inline styles for quote.html */
+.quote-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  background: radial-gradient(ellipse at center, #1a0a2e 0%, #0d0d1a 100%);
+}
+
+/* ===========================
+   QUIZ PAGE
+   =========================== */
+.quiz-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2.5rem 1.2rem 4rem;
+  text-align: center;
+}
+
+.quiz-page h1 {
+  margin-bottom: 0.4rem;
+}
+
+.quiz-page > p {
+  margin-bottom: 2rem;
+  color: #ffb3c6;
+}
+
+.question {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 107, 138, 0.25);
+  border-radius: 16px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.2rem;
+  text-align: left;
+}
+
+.question h3 {
+  margin-bottom: 0.8rem;
+  text-align: left;
+  font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+}
+
+.question label,
+.question input[type="radio"] + * {
+  display: block;
+}
+
+/* Radio options layout */
+.question input[type="radio"] {
+  accent-color: #ff6b8a;
+  margin-right: 0.5rem;
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* Each radio line */
+.question br {
+  display: none;
+}
+
+/* Make each radio+label a block row */
+.question > input[type="radio"],
+.question > label {
+  display: inline;
+}
+
+/* Better: wrap each option as a flex row */
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  font-size: clamp(0.9rem, 3vw, 1rem);
+  color: #f0d9e0;
+  cursor: pointer;
+}
+
+.quiz-page button {
+  margin-top: 1.5rem;
+  padding: 0.9rem 2.5rem;
+  background: linear-gradient(135deg, #ff6b8a, #ff4d6d);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255,107,138,0.5);
+  transition: transform 0.2s;
+}
+.quiz-page button:hover {
+  transform: scale(1.04);
+}
+
+#quizResult {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: #ff85a1;
+  min-height: 1.5em;
+}
+
+/* ===========================
+   GIFT PAGE
+   =========================== */
+.gift-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.5rem 1.2rem 4rem;
+  text-align: center;
+}
+
+.gift-page h1 {
+  font-size: clamp(1.4rem, 5vw, 2.5rem);
+  margin-bottom: 0.5rem;
+  animation: glowPulse 2.5s ease-in-out infinite;
+  color: #ff85a1;
+  text-shadow: 0 0 10px rgba(255,107,138,0.8);
+}
+
+.gift-page h2 {
+  margin-bottom: 1.5rem;
+}
+
+.gift-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 107, 138, 0.3);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: left;
+  box-shadow: 0 8px 32px rgba(255, 107, 138, 0.1);
+}
+
+.gift-card h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 4vw, 1.3rem);
+}
+
+.gift-card p {
+  font-size: clamp(0.92rem, 3vw, 1.05rem);
+  line-height: 2;
+  color: #f0d9e0;
+  white-space: pre-line;
+}
+
+/* ===========================
+   UNIVERSAL CENTERING FOR 
+   QUOTE PAGE (no wrapper div)
+   =========================== */
+body.quote-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1.2rem;
+  background: radial-gradient(ellipse at center, #1a0a2e 0%, #0d0d1a 100%);
+  text-align: center;
+}
+
+body.quote-center h1 {
+  color: #ff85a1;
+  text-shadow: 0 0 10px rgba(255,107,138,0.8);
+  margin-bottom: 1.2rem;
+}
+
+body.quote-center p {
+  max-width: 480px;
+  font-size: clamp(1rem, 3.5vw, 1.2rem);
+  font-style: italic;
+  color: #f0d9e0;
+  line-height: 2;
+  margin-bottom: 0.5rem;
+}
+
+body.quote-center h2 {
+  margin-top: 0.8rem;
+  color: #ffb3c6;
+}
+
+/* ===========================
+   FLOATING HEARTS ANIMATION
+   =========================== */
+@keyframes floatHeart {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-120px) scale(1.3); opacity: 0; }
+}
+
+.heart-float {
+  position: fixed;
+  bottom: 20px;
+  font-size: 1.5rem;
+  animation: floatHeart 3s ease-out infinite;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ===========================
+   RESPONSIVE TWEAKS
+   =========================== */
+@media (max-width: 400px) {
+  .login-container {
+    padding: 1.5rem 1rem;
+  }
+  .gift-card {
+    padding: 1.5rem 1rem;
+  }
+  .quiz-page {
+    padding: 2rem 0.8rem 3rem;
+  }
+  .question {
+    padding: 1rem;
+  }
+}
